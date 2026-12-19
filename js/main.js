@@ -80,6 +80,13 @@
     GM.Input.onFirstInteraction = null;
     GM.Audio.unlock();
     $('start').classList.add('hidden');
+    const sp = $('splash');
+    sp.classList.remove('hidden');
+    setTimeout(() => { sp.classList.add('hidden'); launch(); }, 2400);
+  }
+
+  function launch() {
+    GM.Input.releaseAll();
     GM.Engine.reset();
     // Debug / QA helper: ?room=N jumps straight to a room after the normal start-up code ran.
     const m = /[?&]room=(\d+)/.exec(location.search);
