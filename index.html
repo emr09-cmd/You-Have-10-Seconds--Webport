@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>You Have 10 Seconds</title>
+<meta name="description" content="You Have 10 Seconds - browser port of the original GameMaker game.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <canvas id="game" width="512" height="512" tabindex="0" aria-label="You Have 10 Seconds game screen"></canvas>
+
+    <!-- On-screen controls (mouse / touch) -->
+    <div id="touch" class="hidden" aria-label="On-screen controls">
+      <div class="pad left">
+        <button class="tb" data-key="37" aria-label="Move left">&#9664;</button>
+        <button class="tb" data-key="39" aria-label="Move right">&#9654;</button>
+      </div>
+      <div class="pad mid">
+        <button class="tb small" data-key="38" aria-label="Menu up">&#9650;</button>
+        <button class="tb small" data-key="40" aria-label="Menu down">&#9660;</button>
+      </div>
+      <div class="pad right">
+        <button class="tb small" data-key="8" aria-label="Back">BACK</button>
+        <button class="tb small" data-key="13" aria-label="Confirm">OK</button>
+        <button class="tb big" data-key="88" aria-label="Jump">JUMP</button>
+      </div>
+    </div>
+
+    <div id="loading" class="overlay">
+      <div class="panel">
+        <h1>You Have 10 Seconds</h1>
+        <div class="bar"><div id="loadbar"></div></div>
+        <p id="loadtext">Loading&hellip;</p>
+      </div>
+    </div>
+
+    <div id="start" class="overlay hidden">
+      <div class="panel">
+        <h1>You Have 10 Seconds</h1>
+        <p class="sub">Browser port of the original game</p>
+        <button id="startbtn" class="primary">&#9654; Click or press any key to play</button>
+        <p class="hint">Arrow keys / A D &mdash; move &nbsp;|&nbsp; X / Space / Up / W &mdash; jump (hold for higher)<br>
+        Enter &mdash; confirm &nbsp;|&nbsp; Backspace &mdash; back &nbsp;|&nbsp; Esc &mdash; quit<br>
+        Down / B &mdash; magnet (when you own it) &nbsp;|&nbsp; Gamepad supported</p>
+      </div>
+    </div>
+
+    <div id="ended" class="overlay hidden">
+      <div class="panel">
+        <h1>Game closed</h1>
+        <p class="sub">The original game quits when you leave from the menu or press Esc.</p>
+        <button id="restartbtn" class="primary">&#8635; Play again</button>
+      </div>
+    </div>
+
+    <div id="help" class="overlay hidden">
+      <div class="panel wide">
+        <h2>Controls</h2>
+        <table>
+          <tr><td>Move</td><td>&larr; &rarr; or A / D</td></tr>
+          <tr><td>Jump (hold = higher, release = short hop)</td><td>X, Space, &uarr; or W</td></tr>
+          <tr><td>Menu navigate</td><td>&uarr; &darr;</td></tr>
+          <tr><td>Confirm / Back</td><td>Enter / Backspace</td></tr>
+          <tr><td>Magnet (after finding it)</td><td>&darr;</td></tr>
+          <tr><td>Player colour (secret!)</td><td>1 &ndash; 7</td></tr>
+          <tr><td>Quit game</td><td>Esc</td></tr>
+          <tr><td>Fullscreen / Mute (port)</td><td>F / M</td></tr>
+        </table>
+        <p class="hint">Mouse: use the on-screen buttons (toggle with <b>Touch controls</b>). Gamepad: D-pad / left stick, A = jump/confirm, B = back/magnet.</p>
+        <button id="helpclose" class="primary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toolbar" role="toolbar" aria-label="Game options">
+    <button id="btn-full" title="Fullscreen (F)">&#9974; Fullscreen</button>
+    <button id="btn-mute" title="Mute (M)">&#128266; Sound</button>
+    <label class="vol" title="Volume">Vol <input id="vol" type="range" min="0" max="100" value="100"></label>
+    <button id="btn-scale" title="Scaling mode">Scale: Fit</button>
+    <button id="btn-touch" title="Show on-screen buttons">Touch controls</button>
+    <button id="btn-help" title="Controls">? Help</button>
+    <button id="btn-reset" title="Erase saved progress">Reset save</button>
+  </div>
+</div>
+
+<script src="js/gamedata.js"></script>
+<script src="js/input.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/graphics.js"></script>
+<script src="js/vm.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
